@@ -1,0 +1,321 @@
+
+:root {
+    --pastel-blue: #b0c4ff;      
+    --pastel-pink: #ffd6e0;      
+    --pastel-mint: #b4e4c9;       
+    --pastel-gray: #f0f0ff;       
+    --white: #fefefe;              
+    --text-dark: #585858;         
+    --shadow: rgba(0, 0, 0, 0.08); 
+    --glass-bg: rgba(255, 255, 255, 0.7); 
+    --gradient-bg: linear-gradient(135deg, var(--pastel-blue) 0%, var(--pastel-pink) 100%); 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.library {
+    background: var(--gradient-bg);
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'Poppins', sans-serif; 
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.library__header {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    font-size: 2.8em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px var(--shadow);
+    animation: fadeIn 1s ease-in-out;
+}
+
+.library__header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: 30px;
+}
+
+.library__form {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.library__form--add-book {
+    width: 400px;
+}
+
+.library__form:hover {
+    transform: translateY(-3px);
+}
+
+.library__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.library__card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.library__card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px var(--shadow);
+}
+
+.library__card--overdue {
+    background: rgba(255, 214, 224, 0.8);
+    border-left: 4px solid var(--pastel-pink);
+}
+
+.library__card-actions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.library__button {
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.library__button:hover {
+    transform: scale(1.05);
+}
+
+.library__label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+.library__input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--pastel-blue);
+    border-radius: 8px;
+    background: var(--white);
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.library__input:focus {
+    outline: none;
+    border-color: var(--pastel-mint);
+    box-shadow: 0 0 8px rgba(180, 228, 201, 0.3);
+}
+
+.library__book-card {
+    max-width: 700px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 30px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.library__modal {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px var(--shadow);
+    max-width: 500px;
+    margin: 0 auto;
+    border: 1px solid var(--pastel-blue);
+}
+
+.w3-button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.w3-button.w3-blue {
+    background-color: var(--pastel-blue);
+    color: var(--text-dark);
+}
+
+.w3-button.w3-blue:hover {
+    background-color: #99b3ff;
+    transform: scale(1.05);
+}
+
+.w3-button.w3-green {
+    background-color: var(--pastel-mint);
+    color: var(--text-dark);
+}
+
+.w3-button.w3-green:hover {
+    background-color: #9ed8b3;
+    transform: scale(1.05);
+}
+
+.w3-button.w3-red {
+    background-color: var(--pastel-pink);
+    color: var(--text-dark);
+}
+
+.w3-button.w3-red:hover {
+    background-color: #f9c2d0;
+    transform: scale(1.05);
+}
+
+.w3-button.w3-gray {
+    background-color: var(--pastel-gray);
+    color: var(--text-dark);
+}
+
+.w3-button.w3-gray:hover {
+    background-color: #e0e0f5;
+    transform: scale(1.05);
+}
+
+.library__input-wrapper {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.library__input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--pastel-blue);
+    z-index: 1;
+    font-size: 1em;
+}
+
+.library__input-wrapper .library__input {
+    padding-left: 40px !important;
+}
+
+.library__book-icon {
+    font-size: 24px;
+    color: var(--pastel-blue);
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.library__card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.library__book-info {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.library__book-details {
+    flex: 1;
+}
+
+.library__book-title {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.library__book-author,
+.library__book-year,
+.library__issued-to,
+.library__return-date {
+    margin-bottom: 5px;
+    font-size: 0.95em;
+    color: var(--text-dark);
+}
+
+.library__book-status {
+    margin-top: auto;
+}
+
+.library__issued-info {
+    background: rgba(176, 196, 255, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border-left: 3px solid var(--pastel-blue);
+}
+
+.library__available {
+    color: var(--pastel-mint);
+    font-weight: 500;
+    padding: 8px 12px;
+    background: rgba(180, 228, 201, 0.1);
+    border-radius: 8px;
+    margin-top: 10px;
+    border-left: 3px solid var(--pastel-mint);
+}
+
+.library__action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9em;
+}
+
+.library__label .library__icon {
+    margin-right: 8px;
+    color: var(--pastel-blue);
+    font-size: 1em;
+}
+
+.library__label input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.library__label input[type="date"] {
+    padding: 8px;
+    border: 1px solid var(--pastel-blue);
+    border-radius: 6px;
+    background: var(--white);
+    margin-left: 8px;
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": 2,
+    "title": "1984",
+    "author": "George Orwell",
+    "publicationDate": "1949",
+    "issuedTo": null,
+    "returnDate": null
+  },
+  {
+    "id": 4,
+    "title": "Гарри Поттер и философский камень",
+    "author": "Джоан Роулинг",
+    "publicationDate": "1997",
+    "issuedTo": null,
+    "returnDate": null
+  },
+  {
+    "id": 5,
+    "title": "Гарри Поттер и Тайная комната",
+    "author": "Джоан Роулинг",
+    "publicationDate": "1998",
+    "issuedTo": null,
+    "returnDate": null
+  },
+  {
+    "id": 6,
+    "title": "Гарри Поттер и узник Азкабана",
+    "author": "Джоан Роулинг",
+    "publicationDate": "1999",
+    "issuedTo": null,
+    "returnDate": null
+  },
+  {
+    "id": 7,
+    "title": "Гарри Поттер и Кубок огня",
+    "author": "Джоан Роулинг",
+    "publicationDate": "2000",
+    "issuedTo": null,
+    "returnDate": null
+  },
+  {
+    "id": 8,
+    "title": "Гарри Поттер и Орден Феникса",
+    "author": "Джоан Роулинг",
+    "publicationDate": "2003",
+    "issuedTo": "meowq",
+    "returnDate": "2026-01-01"
+  },
+  {
+    "id": 9,
+    "title": "Гарри Поттер и Принц-полукровка",
+    "author": "Джоан Роулинг",
+    "publicationDate": "2005",
+    "issuedTo": "me",
+    "returnDate": "2005-10-07"
+  },
+  {
+    "id": 10,
+    "title": "Гарри Поттер и Дары Смерти",
+    "author": "Джоан Роулинг",
+    "publicationDate": "2007",
+    "issuedTo": null,
+    "returnDate": null
+  },
+  {
+    "id": 11,
+    "title": "Робинзон Крузо",
+    "author": "Даниель Дефо",
+    "publicationDate": "1719",
+    "issuedTo": null,
+    "returnDate": null
+  },
+  {
+    "id": 12,
+    "title": "Дети капитана Гранта",
+    "author": "Жюль Верн",
+    "publicationDate": "1868",
+    "issuedTo": null,
+    "returnDate": null
+  },
+  {
+    "id": 13,
+    "title": "Сказка о царе Салтане",
+    "author": "Александр Пушкин",
+    "publicationDate": "1831",
+    "issuedTo": null,
+    "returnDate": null
+  },
+  {
+    "id": 14,
+    "title": "Cтраж Кодекса",
+    "author": "Илья Романов",
+    "publicationDate": "2023",
+    "issuedTo": null,
+    "returnDate": null
+  },
+  {
+    "id": 15,
+    "title": "meow",
+    "author": "lalala",
+    "publicationDate": "2005",
+    "issuedTo": null,
+    "returnDate": null
+  },
+  {
+    "id": 16,
+    "title": "fghjkl",
+    "author": "fghjk",
+    "publicationDate": "2026",
+    "issuedTo": null,
+    "returnDate": null
+  }
+]

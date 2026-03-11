@@ -1,0 +1,62 @@
+extends layout.pug
+
+block content
+    .w3-container.library__container
+        .library__header-section
+            form.library__form#filterForm
+                .w3-row
+                    .w3-col.s4
+                        label.library__label
+                            input(type="checkbox" id="availableFilter")
+                            |  show only available books
+                    .w3-col.s4
+                        label.library__label
+                            input(type="checkbox" id="overdueFilter")
+                            |  show only overdue books
+                    .w3-col.s4
+                        label.library__label
+                            i.fas.fa-calendar-alt.library__icon
+                            input.library__input(type="date" id="returnDateFilter")
+            form.library__form.library__form--add-book#newBookForm
+                .w3-row
+                    .w3-col.s4
+                        .library__input-wrapper
+                            i.fas.fa-book.library__input-icon
+                            input.library__input(type="text" id="title" placeholder="Title" required)
+                    .w3-col.s4
+                        .library__input-wrapper
+                            i.fas.fa-user-edit.library__input-icon
+                            input.library__input(type="text" id="author" placeholder="Author" required)
+                    .w3-col.s4
+                        .library__input-wrapper
+                            i.fas.fa-calendar.library__input-icon
+                            - const currentYear = new Date().getFullYear();
+                            input.library__input(type="number" id="publicationDate" placeholder="Year" min="1500" max=currentYear required)
+                    .w3-col.s12
+                        button.w3-button.w3-green(type="submit")
+                            i.fas.fa-plus-circle
+                            |  add book
+        .library__grid#bookList
+            each book in books
+                .library__card(class=book.returnDate && new Date(book.returnDate) < new Date() ? 'library__card--overdue' : '')
+                    .library__card-content
+                        .library__book-info
+                            i.fas.fa-book.library__book-icon
+                            .library__book-details
+                                strong.library__book-title #{book.title}
+                                .library__book-author by #{book.author}
+                                .library__book-year year: #{book.publicationDate}
+                        .library__book-status
+                            if book.issuedTo
+                                .library__issued-info
+                                    .library__issued-to issued to: #{book.issuedTo}
+                                    .library__return-date return by: #{book.returnDate}
+                            else
+                                .library__available available
+                    .library__card-actions
+                        a.w3-button.w3-blue.library__action-btn(href=`/books/${book.id}`)
+                            i.fas.fa-eye
+                            |  view
+                        button.w3-button.w3-red.library__action-btn(data-id=book.id onclick="deleteBook(this)")
+                            i.fas.fa-trash-alt
+                            |  delete

@@ -1,0 +1,47 @@
+extends layout.pug
+
+block content
+    .w3-container.library__container
+        .library__book-card
+            h2 #{book.title}
+            form#editBookForm
+                input(type="hidden" name="id" value=book.id)
+                .library__label
+                    label Title
+                    input.library__input(type="text" name="title" value=book.title required)
+                .library__label
+                    label Author
+                    input.library__input(type="text" name="author" value=book.author required)
+                .library__label
+                    label Publication Year 
+                    - const currentYear = new Date().getFullYear();
+                    input.library__input(type="number" name="publicationDate" value=book.publicationDate min="1500" max=currentYear required)
+                button.w3-button.w3-green(type="submit")
+                    i.fas.fa-save
+                    |  Save
+            if book.issuedTo
+                p Issued to: #{book.issuedTo}, Return by: #{book.returnDate}
+                button.w3-button.w3-blue#returnBook(data-id=book.id)
+                    i.fas.fa-undo
+                    |  Return Book
+            else
+                button.w3-button.w3-blue#openIssueModal(data-id=book.id)
+                    i.fas.fa-book
+                    |  Issue Book
+            a.w3-button.w3-gray.library__button(href="/")
+                i.fas.fa-arrow-left
+                |  Back
+        dialog#issueModal.library__modal
+            form#methodForm
+                .library__label
+                    label Reader Name
+                    input.library__input#issuedTo(type="text" required)
+                .library__label
+                    label Return Date
+                    input.library__input#returnDate(type="date" required)
+                button.w3-button.w3-green(type="submit")
+                    i.fas.fa-check
+                    |  Issue
+                button.w3-button.w3-red(type="button" onclick="document.getElementById('issueModal').close()")
+                    i.fas.fa-times
+                    |  Cancel
